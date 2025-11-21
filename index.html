@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingeniería de Software - Simulación Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 20px 30px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .tab.active {
+            color: #3498db;
+            background: white;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .svg-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .description {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .description h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .description p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: left;
+                border-bottom: 1px solid #e9ecef;
+            }
+            
+            .tab.active::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Ingeniería de Software</h1>
+            <p>Explora los conceptos fundamentales a través de visualizaciones interactivas</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('concepto')">¿Qué es?</button>
+            <button class="tab" onclick="showTab('ciclo')">Ciclo de Vida</button>
+            <button class="tab" onclick="showTab('metodologias')">Metodologías</button>
+            <button class="tab" onclick="showTab('roles')">Roles del Equipo</button>
+            <button class="tab" onclick="showTab('herramientas')">Herramientas</button>
+        </div>
+
+        <div id="concepto" class="tab-content active">
+            <div class="svg-container">
+                <svg width="800" height="500" viewBox="0 0 800 500">
+                    <!-- Fondo gradiente -->
+                    <defs>
+                        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#f093fb;stop-opacity:0.1" />
+                            <stop offset="100%" style="stop-color:#f5576c;stop-opacity:0.1" />
+                        </linearGradient>
+                        <filter id="shadow">
+                            <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.2"/>
+                        </filter>
+                    </defs>
+                    
+                    <rect width="800" height="500" fill="url(#bgGrad)"/>
+                    
+                    <!-- Círculo central -->
+                    <circle cx="400" cy="250" r="120" fill="#3498db" opacity="0.2"/>
+                    <circle cx="400" cy="250" r="100" fill="#3498db" opacity="0.3"/>
+                    
+                    <!-- Icono central -->
+                    <g transform="translate(400, 250)">
+                        <rect x="-40" y="-30" width="80" height="60" rx="5" fill="#2c3e50" filter="url(#shadow)"/>
+                        <rect x="-35" y="-25" width="70" height="50" rx="3" fill="#ecf0f1"/>
+                        <rect x="-30" y="-20" width="60" height="8" fill="#3498db"/>
+                        <rect x="-30" y="-8" width="40" height="4" fill="#95a5a6"/>
+                        <rect x="-30" y="0" width="50" height="4" fill="#95a5a6"/>
+                        <rect x="-30" y="8" width="35" height="4" fill="#95a5a6"/>
+                    </g>
+                    
+                    <!-- Elementos orbitales -->
+                    <g transform="translate(400, 250)">
+                        <!-- Análisis -->
+                        <g transform="rotate(0)">
+                            <circle cx="0" cy="-180" r="40" fill="#e74c3c" filter="url(#shadow)"/>
+                            <text x="0" y="-175" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Análisis</text>
+                        </g>
+                        
+                        <!-- Diseño -->
+                        <g transform="rotate(72)">
+                            <circle cx="0" cy="-180" r="40" fill="#f39c12" filter="url(#shadow)"/>
+                            <text x="0" y="-175" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Diseño</text>
+                        </g>
+                        
+                        <!-- Desarrollo -->
+                        <g transform="rotate(144)">
+                            <circle cx="0" cy="-180" r="40" fill="#27ae60" filter="url(#shadow)"/>
+                            <text x="0" y="-175" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Desarrollo</text>
+                        </g>
+                        
+                        <!-- Pruebas -->
+                        <g transform="rotate(216)">
+                            <circle cx="0" cy="-180" r="40" fill="#9b59b6" filter="url(#shadow)"/>
+                            <text x="0" y="-175" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Pruebas</text>
+                        </g>
+                        
+                        <!-- Mantenimiento -->
+                        <g transform="rotate(288)">
+                            <circle cx="0" cy="-180" r="40" fill="#34495e" filter="url(#shadow)"/>
+                            <text x="0" y="-175" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Mantenimiento</text>
+                        </g>
+                    </g>
+                    
+                    <!-- Título -->
+                    <text x="400" y="50" text-anchor="middle" font-size="28" font-weight="bold" fill="#2c3e50">
+                        ¿Qué es la Ingeniería de Software?
+                    </text>
+                    
+                    <!-- Subtítulo -->
+                    <text x="400" y="80" text-anchor="middle" font-size="16" fill="#7f8c8d">
+                        Disciplina que aplica principios de ingeniería al desarrollo de software
+                    </text>
+                    
+                    <!-- Conexiones animadas -->
+                    <g stroke="#3498db" stroke-width="2" fill="none" opacity="0.5">
+                        <line x1="400" y1="250" x2="400" y2="70">
+                            <animate attributeName="stroke-dasharray" values="0,5;5,0" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="400" y1="250" x2="580" y2="130">
+                            <animate attributeName="stroke-dasharray" values="0,5;5,0" dur="2s" begin="0.4s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="400" y1="250" x2="520" y2="370">
+                            <animate attributeName="stroke-dasharray" values="0,5;5,0" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="400" y1="250" x2="280" y2="370">
+                            <animate attributeName="stroke-dasharray" values="0,5;5,0" dur="2s" begin="1.2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="400" y1="250" x2="220" y2="130">
+                            <animate attributeName="stroke-dasharray" values="0,5;5,0" dur="2s" begin="1.6s" repeatCount="indefinite"/>
+                        </line>
+                    </g>
+                </svg>
+            </div>
+            <div class="description">
+                <h3>Definición</h3>
+                <p>La ingeniería de software es una disciplina de la ingeniería que se ocupa de todos los aspectos de la producción de software, desde el análisis inicial hasta el mantenimiento continuo. Combina métodos, herramientas y procedimientos para desarrollar software de manera sistemática, disciplinada y cuantificable.</p>
+            </div>
+        </div>
+
+        <div id="ciclo" class="tab-content">
+            <div class="svg-container">
+                <svg width="800" height="500" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="cycleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:0.1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:0.1" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge> 
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <rect width="800" height="500" fill="url(#cycleGrad)"/>
+                    
+                    <!-- Título -->
+                    <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c3e50">
+                        Ciclo de Vida del Software
+                    </text>
+                    
+                    <!-- Fases del ciclo -->
+                    <g transform="translate(400, 250)">
+                        <!-- 1. Requisitos -->
+                        <g transform="translate(-200, -100)">
+                            <rect x="-60" y="-30" width="120" height="60" rx="10" fill="#e74c3c" filter="url(#glow)"/>
+                            <text x="0" y="-5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Requisitos</text>
+                            <text x="0" y="10" text-anchor="middle" fill="white" font-size="10">Análisis</text>
+                        </g>
+                        
+                        <!-- 2. Diseño -->
+                        <g transform="translate(0, -150)">
+                            <rect x="-60" y="-30" width="120" height="60" rx="10" fill="#f39c12" filter="url(#glow)"/>
+                            <text x="0" y="-5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Diseño</text>
+                            <text x="0" y="10" text-anchor="middle" fill="white" font-size="10">Arquitectura</text>
+                        </g>
+                        
+                        <!-- 3. Implementación -->
+                        <g transform="translate(200, -100)">
+                            <rect x="-60" y="-30" width="120" height="60" rx="10" fill="#27ae60" filter="url(#glow)"/>
+                            <text x="0" y="-5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Implementación</text>
+                            <text x="0" y="10" text-anchor="middle" fill="white" font-size="10">Código</text>
+                        </g>
+                        
+                        <!-- 4. Pruebas -->
+                        <g transform="translate(200, 100)">
+                            <rect x="-60" y="-30" width="120" height="60" rx="10" fill="#9b59b6" filter="url(#glow)"/>
+                            <text x="0" y="-5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Pruebas</text>
+                            <text x="0" y="10" text-anchor="middle" fill="white" font-size="10">Verificación</text>
+                        </g>
+                        
+                        <!-- 5. Despliegue -->
+                        <g transform="translate(0, 150)">
+                            <rect x="-60" y="-30" width="120" height="60" rx="10" fill="#3498db" filter="url(#glow)"/>
+                            <text x="0" y="-5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Despliegue</text>
+                            <text x="0" y="10" text-anchor="middle" fill="white" font-size="10">Lanzamiento</text>
+                        </g>
+                        
+                        <!-- 6. Mantenimiento -->
+                        <g transform="translate(-200, 100)">
+                            <rect x="-60" y="-30" width="120" height="60" rx="10" fill="#34495e" filter="url(#glow)"/>
+                            <text x="0" y="-5" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Mantenimiento</text>
+                            <text x="0" y="10" text-anchor="middle" fill="white" font-size="10">Soporte</text>
+                        </g>
+                        
+                        <!-- Flechas de conexión -->
+                        <g stroke="#2c3e50" stroke-width="3" fill="none" marker-end="url(#arrowhead)">
+                            <path d="M -140,-100 Q -100,-125 -60,-150">
+                                <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="3s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M 60,-150 Q 100,-125 140,-100">
+                                <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M 200,-40 Q 200,30 200,40">
+                                <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="3s" begin="1s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M 140,100 Q 100,125 60,150">
+                                <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M -60,150 Q -100,125 -140,100">
+                                <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="3s" begin="2s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M -200,40 Q -200,-30 -200,-40">
+                                <animate attributeName="stroke-dasharray" values="0,100;100,0" dur="3s" begin="2.5s" repeatCount="indefinite"/>
+                            </path>
+                        </g>
+                    </g>
+                    
+                    <!-- Definición de flecha -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50"/>
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <div class="description">
+                <h3>Ciclo de Vida del Software</h3>
+                <p>El ciclo de vida del software describe las fases por las que pasa un proyecto de software desde su concepción hasta su retirada. Cada fase tiene actividades específicas y deliverables que aseguran la calidad y el éxito del proyecto. Este proceso puede ser iterativo o incremental dependiendo de la metodología utilizada.</p>
+            </div>
+        </div>
+
+        <div id="metodologias" class="tab-content">
+            <div class="svg-container">
+                <svg width="800" height="500" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="methodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ffecd2;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#fcb69f;stop-opacity:0.3" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <rect width="800" height="500" fill="url(#methodGrad)"/>
+                    
+                    <!-- Título -->
+                    <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c3e50">
+                        Metodologías de Desarrollo
+                    </text>
+                    
+                    <!-- Cascada -->
+                    <g transform="translate(150, 150)">
+                        <rect x="-80" y="-40" width="160" height="80" rx="10" fill="#3498db" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Cascada</text>
+                        <text x="0" y="10" text-anchor="middle" fill="white" font-size="11">Tradicional</text>
+                        
+                        <!-- Escalones -->
+                        <g transform="translate(0, 60)">
+                            <rect x="-60" y="0" width="120" height="20" fill="#2980b9"/>
+                            <rect x="-50" y="25" width="100" height="20" fill="#2980b9"/>
+                            <rect x="-40" y="50" width="80" height="20" fill="#2980b9"/>
+                            <rect x="-30" y="75" width="60" height="20" fill="#2980b9"/>
+                        </g>
+                    </g>
+                    
+                    <!-- Ágil -->
+                    <g transform="translate(400, 150)">
+                        <rect x="-80" y="-40" width="160" height="80" rx="10" fill="#27ae60" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Ágil</text>
+                        <text x="0" y="10" text-anchor="middle" fill="white" font-size="11">Iterativo</text>
+                        
+                        <!-- Círculos iterativos -->
+                        <g transform="translate(0, 80)">
+                            <circle cx="-30" cy="0" r="15" fill="#229954" opacity="0.7"/>
+                            <circle cx="0" cy="0" r="15" fill="#229954" opacity="0.7"/>
+                            <circle cx="30" cy="0" r="15" fill="#229954" opacity="0.7"/>
+                            <circle cx="-15" cy="25" r="15" fill="#229954" opacity="0.7"/>
+                            <circle cx="15" cy="25" r="15" fill="#229954" opacity="0.7"/>
+                        </g>
+                    </g>
+                    
+                    <!-- DevOps -->
+                    <g transform="translate(650, 150)">
+                        <rect x="-80" y="-40" width="160" height="80" rx="10" fill="#e74c3c" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="16" font-weight="bold">DevOps</text>
+                        <text x="0" y="10" text-anchor="middle" fill="white" font-size="11">Integrado</text>
+                        
+                        <!-- Infinito -->
+                        <g transform="translate(0, 80)">
+                            <path d="M -30,0 Q -15,-15 0,0 Q 15,15 30,0 Q 45,-15 60,0" 
+                                  stroke="#c0392b" stroke-width="4" fill="none"/>
+                            <path d="M -30,20 Q -15,5 0,20 Q 15,35 30,20 Q 45,5 60,20" 
+                                  stroke="#c0392b" stroke-width="4" fill="none"/>
+                        </g>
+                    </g>
+                    
+                    <!-- Características -->
+                    <g transform="translate(150, 350)">
+                        <text x="0" y="0" font-size="14" font-weight="bold" fill="#2c3e50">Características:</text>
+                        <text x="0" y="20" font-size="12" fill="#7f8c8d">• Secuencial</text>
+                        <text x="0" y="40" font-size="12" fill="#7f8c8d">• Documentación extensa</text>
+                        <text x="0" y="60" font-size="12" fill="#7f8c8d">• Poca flexibilidad</text>
+                    </g>
+                    
+                    <g transform="translate(400, 350)">
+                        <text x="0" y="0" font-size="14" font-weight="bold" fill="#2c3e50">Características:</text>
+                        <text x="0" y="20" font-size="12" fill="#7f8c8d">• Iterativo</text>
+                        <text x="0" y="40" font-size="12" fill="#7f8c8d">• Flexibilidad</text>
+                        <text x="0" y="60" font-size="12" fill="#7f8c8d">• Colaboración</text>
+                    </g>
+                    
+                    <g transform="translate(650, 350)">
+                        <text x="0" y="0" font-size="14" font-weight="bold" fill="#2c3e50">Características:</text>
+                        <text x="0" y="20" font-size="12" fill="#7f8c8d">• Automatización</text>
+                        <text x="0" y="40" font-size="12" fill="#7f8c8d">• Integración continua</text>
+                        <text x="0" y="60" font-size="12" fill="#7f8c8d">• Monitoreo constante</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="description">
+                <h3>Metodologías de Desarrollo</h3>
+                <p>Las metodologías de desarrollo son marcos de trabajo que guían el proceso de creación de software. Cada metodología tiene sus propias características y es adecuada para diferentes tipos de proyectos y equipos. La elección de la metodología correcta es crucial para el éxito del proyecto.</p>
+            </div>
+        </div>
+
+        <div id="roles" class="tab-content">
+            <div class="svg-container">
+                <svg width="800" height="500" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="rolesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#a8edea;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#fed6e3;stop-opacity:0.3" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <rect width="800" height="500" fill="url(#rolesGrad)"/>
+                    
+                    <!-- Título -->
+                    <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c3e50">
+                        Roles en el Equipo de Desarrollo
+                    </text>
+                    
+                    <!-- Centro del equipo -->
+                    <circle cx="400" cy="250" r="60" fill="#3498db" opacity="0.3"/>
+                    <text x="400" y="245" text-anchor="middle" font-size="16" font-weight="bold" fill="#2c3e50">Equipo</text>
+                    <text x="400" y="265" text-anchor="middle" font-size="14" fill="#2c3e50">Colaborativo</text>
+                    
+                    <!-- Roles alrededor -->
+                    <!-- Project Manager -->
+                    <g transform="translate(400, 120)">
+                        <circle cx="0" cy="0" r="45" fill="#e74c3c" opacity="0.8"/>
+                        <text x="0" y="-5" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Project</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Manager</text>
+                    </g>
+                    
+                    <!-- Desarrollador -->
+                    <g transform="translate(550, 180)">
+                        <circle cx="0" cy="0" r="45" fill="#27ae60" opacity="0.8"/>
+                        <text x="0" y="-5" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Desarrollador</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="10">Front/Back</text>
+                    </g>
+                    
+                    <!-- Diseñador UX/UI -->
+                    <g transform="translate(550, 320)">
+                        <circle cx="0" cy="0" r="45" fill="#9b59b6" opacity="0.8"/>
+                        <text x="0" y="-5" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Diseñador</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="10">UX/UI</text>
+                    </g>
+                    
+                    <!-- QA Tester -->
+                    <g transform="translate(400, 380)">
+                        <circle cx="0" cy="0" r="45" fill="#f39c12" opacity="0.8"/>
+                        <text x="0" y="-5" text-anchor="middle" fill="white" font-size="12" font-weight="bold">QA</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="10">Tester</text>
+                    </g>
+                    
+                    <!-- DevOps -->
+                    <g transform="translate(250, 320)">
+                        <circle cx="0" cy="0" r="45" fill="#34495e" opacity="0.8"/>
+                        <text x="0" y="-5" text-anchor="middle" fill="white" font-size="12" font-weight="bold">DevOps</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="10">Ingeniero</text>
+                    </g>
+                    
+                    <!-- Analista -->
+                    <g transform="translate(250, 180)">
+                        <circle cx="0" cy="0" r="45" fill="#16a085" opacity="0.8"/>
+                        <text x="0" y="-5" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Analista</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="10">Sistemas</text>
+                    </g>
+                    
+                    <!-- Conexiones -->
+                    <g stroke="#95a5a6" stroke-width="2" fill="none" opacity="0.5">
+                        <line x1="400" y1="190" x2="400" y2="165"/>
+                        <line x1="460" y1="220" x2="505" y2="195"/>
+                        <line x1="460" y1="280" x2="505" y2="305"/>
+                        <line x1="400" y1="310" x2="400" y2="335"/>
+                        <line x1="340" y1="280" x2="295" y2="305"/>
+                        <line x1="340" y1="220" x2="295" y2="195"/>
+                    </g>
+                    
+                    <!-- Descripciones breves -->
+                    <text x="400" y="450" text-anchor="middle" font-size="12" fill="#7f8c8d">
+                        Cada rol aporta habilidades especializadas para crear software de calidad
+                    </text>
+                </svg>
+            </div>
+            <div class="description">
+                <h3>Roles del Equipo</h3>
+                <p>Un equipo de desarrollo de software exitoso está compuesto por diversos roles especializados que trabajan en colaboración. Cada miembro aporta conocimientos y habilidades específicas que contribuyen al éxito del proyecto. La comunicación efectiva entre roles es fundamental para entregar software de alta calidad.</p>
+            </div>
+        </div>
+
+        <div id="herramientas" class="tab-content">
+            <div class="svg-container">
+                <svg width="800" height="500" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="toolsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff9a9e;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#fecfef;stop-opacity:0.3" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <rect width="800" height="500" fill="url(#toolsGrad)"/>
+                    
+                    <!-- Título -->
+                    <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c3e50">
+                        Herramientas y Tecnologías
+                    </text>
+                    
+                    <!-- Categorías de herramientas -->
+                    <!-- Control de Versiones -->
+                    <g transform="translate(150, 150)">
+                        <rect x="-70" y="-40" width="140" height="80" rx="10" fill="#e74c3c" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Control de</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Versiones</text>
+                        
+                        <!-- Iconos -->
+                        <g transform="translate(0, 60)">
+                            <circle cx="-20" cy="0" r="12" fill="#c0392b"/>
+                            <text x="-20" y="4" text-anchor="middle" fill="white" font-size="10">Git</text>
+                            <circle cx="20" cy="0" r="12" fill="#c0392b"/>
+                            <text x="20" y="4" text-anchor="middle" fill="white" font-size="10">SVN</text>
+                        </g>
+                    </g>
+                    
+                    <!-- IDEs -->
+                    <g transform="translate(400, 150)">
+                        <rect x="-70" y="-40" width="140" height="80" rx="10" fill="#3498db" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="14" font-weight="bold">IDEs y</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Editores</text>
+                        
+                        <!-- Iconos -->
+                        <g transform="translate(0, 60)">
+                            <rect x="-35" y="-10" width="20" height="20" rx="3" fill="#2980b9"/>
+                            <rect x="-10" y="-10" width="20" height="20" rx="3" fill="#2980b9"/>
+                            <rect x="15" y="-10" width="20" height="20" rx="3" fill="#2980b9"/>
+                        </g>
+                    </g>
+                    
+                    <!-- CI/CD -->
+                    <g transform="translate(650, 150)">
+                        <rect x="-70" y="-40" width="140" height="80" rx="10" fill="#27ae60" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="14" font-weight="bold">CI/CD</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Pipeline</text>
+                        
+                        <!-- Iconos -->
+                        <g transform="translate(0, 60)">
+                            <path d="M -30,0 L -10,0 L -10,-10 L 10,10 L -10,30 L -10,20 L -30,20 Z" fill="#229954"/>
+                            <path d="M 10,0 L 30,0 L 30,-10 L 50,10 L 30,30 L 30,20 L 10,20 Z" fill="#229954"/>
+                        </g>
+                    </g>
+                    
+                    <!-- Gestión de Proyectos -->
+                    <g transform="translate(200, 350)">
+                        <rect x="-70" y="-40" width="140" height="80" rx="10" fill="#f39c12" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Gestión de</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Proyectos</text>
+                        
+                        <!-- Iconos -->
+                        <g transform="translate(0, 60)">
+                            <rect x="-25" y="-8" width="50" height="16" rx="2" fill="#d68910"/>
+                            <rect x="-20" y="-12" width="8" height="24" rx="1" fill="#d68910"/>
+                            <rect x="-5" y="-12" width="8" height="24" rx="1" fill="#d68910"/>
+                            <rect x="10" y="-12" width="8" height="24" rx="1" fill="#d68910"/>
+                        </g>
+                    </g>
+                    
+                    <!-- Testing -->
+                    <g transform="translate(600, 350)">
+                        <rect x="-70" y="-40" width="140" height="80" rx="10" fill="#9b59b6" opacity="0.8"/>
+                        <text x="0" y="-10" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Testing y</text>
+                        <text x="0" y="8" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Calidad</text>
+                        
+                        <!-- Iconos -->
+                        <g transform="translate(0, 60)">
+                            <circle cx="0" cy="0" r="15" fill="none" stroke="#8e44ad" stroke-width="3"/>
+                            <path d="M -8,0 L -3,5 L 8,-6" stroke="#8e44ad" stroke-width="3" fill="none"/>
+                        </g>
+                    </g>
+                    
+                    <!-- Conexiones entre herramientas -->
+                    <g stroke="#95a5a6" stroke-width="2" fill="none" opacity="0.3" stroke-dasharray="5,5">
+                        <line x1="220" y1="190" x2="330" y2="190"/>
+                        <line x1="470" y1="190" x2="580" y2="190"/>
+                        <line x1="150" y1="230" x2="200" y2="310"/>
+                        <line x1="650" y1="230" x2="600" y2="310"/>
+                        <line x1="270" y1="350" x2="530" y2="350"/>
+                    </g>
+                    
+                    <!-- Texto descriptivo -->
+                    <text x="400" y="470" text-anchor="middle" font-size="12" fill="#7f8c8d">
+                        Las herramientas adecuadas aumentan la productividad y calidad del software
+                    </text>
+                </svg>
+            </div>
+            <div class="description">
+                <h3>Herramientas y Tecnologías</h3>
+                <p>Las herramientas de software son esenciales para el desarrollo eficiente y de calidad. Desde el control de versiones hasta los sistemas de integración continua, cada herramienta juega un papel importante en el flujo de trabajo de desarrollo. La elección de las herramientas adecuadas depende del proyecto, el equipo y los objetivos específicos.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Ocultar todos los contenidos
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Quitar clase active de todas las pestañas
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar el contenido seleccionado
+            document.getElementById(tabName).classList.add('active');
+            
+            // Agregar clase active a la pestaña seleccionada
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
